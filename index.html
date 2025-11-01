@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar Kelas 5</title>
+    <!-- Memuat Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Tailwind untuk menggunakan font Inter dan warna kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4F46E5', // Biru Ungu
+                        'secondary': '#F97316', // Oranye Terang
+                        'accent': '#10B981', // Hijau
+                        'background-light': '#F3F4F6', // Abu-abu Sangat Terang
+                        'card-bg': '#FFFFFF', // Putih
+                        'bank-color': '#EF4444', // Merah untuk Bank Soal
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gaya kustom untuk tampilan yang lebih menarik dan ceria */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6; /* background-light */
+        }
+        .nav-link:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s;
+        }
+        .subject-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        .chapter-item {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .chapter-item:hover {
+            background-color: #E5E7EB; /* Hover ringan */
+        }
+        .material-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        /* Gaya untuk Chat */
+        .chat-container {
+            height: 70vh; /* Tinggi tetap untuk layar chat */
+            display: flex;
+            flex-direction: column;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .message-bubble {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 1.5rem;
+            margin-bottom: 0.5rem;
+            word-wrap: break-word;
+        }
+        .self-message {
+            background-color: #4F46E5; /* primary */
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .other-message {
+            background-color: #E0F2F1; /* light cyan */
+            color: #1F2937; /* dark gray */
+            align-self: flex-start;
+            border-bottom-left-radius: 0.5rem;
+        }
+
+        /* Responsive adjustments for mobile */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0.5rem;
+            }
+            .chat-container {
+                height: 80vh; 
+            }
+        }
+    </style>
+    <!-- Icon sederhana menggunakan SVG untuk tampilan yang bersih -->
+    <svg style="display: none;">
+        <symbol id="icon-book" viewBox="0 0 24 24"><path fill="currentColor" d="M18 2H6C4.9 2 4 2.9 4 4v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4C20 2.9 19.1 2 18 2zm0 2v16H6V4h12zm-4 4H8v2h6V8zm-6 4h8v2H8z"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+        <symbol id="icon-cog" viewBox="0 0 24 24"><path fill="currentColor" d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.24-.19.29-.53.12-.76l-2-3.46c-.16-.27-.48-.35-.76-.23l-2.41.96c-.57-.45-1.21-.81-1.92-1.07l-.39-2.52c-.05-.28-.3-.47-.58-.47h-4c-.29 0-.54.19-.58.47l-.39 2.52c-.71.26-1.35.62-1.92 1.07l-2.41-.96c-.28-.12-.6-.04-.76.23l-2 3.46c.16.27.48.35.76.23l2.41-.96c-.57.45 1.21.81 1.92 1.07l.39 2.52c.05.28.3.47.58.47h4c.29 0 .54-.19.58-.47l.39 2.52c.71-.26 1.35.62 1.92 1.07l2.41.96c.28.12.6.04.76-.23l2-3.46c.17-.23.12-.57-.12-.76l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></symbol>
+        <symbol id="icon-send" viewBox="0 0 24 24"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+        <symbol id="icon-question" viewBox="0 0 24 24"><path fill="currentColor" d="M12 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></symbol>
+    </svg>
+</head>
+<body>
+
+<div id="app" class="min-h-screen flex flex-col">
+
+    <!-- Navbar/Header Ceria -->
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <h1 class="text-3xl font-extrabold tracking-tight">
+                Ruang Belajar Kelas 5
+            </h1>
+            <nav id="main-nav" class="flex space-x-2 sm:space-x-4 mt-3 sm:mt-0 text-sm sm:text-lg font-medium">
+                <!-- Navigasi Utama: Dipanggil oleh JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama Halaman -->
+    <main id="content" class="container mx-auto flex-grow p-4 sm:p-8 mt-4">
+        <h2 id="page-title" class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6 border-b-4 border-secondary pb-2"></h2>
+        <div id="page-content">
+            <!-- Isi konten dinamis -->
+        </div>
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="bg-primary text-white text-center p-4 mt-8">
+        <p class="text-sm">&copy; 2025 Ruang Belajar Kelas 5 | Pengguna Aktif: <span id="current-user-info">Memuat...</span></p>
+    </footer>
+
+</div>
+
+<script type="module">
+    // --- FIREBASE IMPORTS & SETUP ---
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, addDoc, onSnapshot, collection, query, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Global Firebase vars
+    let app, db, auth;
+    let userId = '';
+    let userName = 'Memuat Nama...';
+    let isAuthReady = false;
+
+    // FIX: Deklarasi variabel state aplikasi agar tidak terjadi ReferenceError
+    let currentView = 'subjects'; 
+    let selectedSubject = null;
+    let selectedChapter = null;
+    let selectedMaterial = null;
+    let currentFilterSubject = 'all'; // Filter untuk Bank Soal
+
+    // Canvas Environment Variables (MANDATORY USE)
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+    // Firestore Collection Paths (Public Data)
+    const CHAT_COLLECTION = `artifacts/${appId}/public/data/general_chat`;
+    const QUESTION_COLLECTION = `artifacts/${appId}/public/data/question_bank`;
+
+    // --- DATA SIMULASI ---
+    const courseData = [
+        {
+            id: 'ipas',
+            title: 'Ilmu Pengetahuan Alam dan Sosial (IPAS)',
+            icon: '🌍',
+            color: 'bg-green-500',
+            chapters: [
+                { id: 'ipas-1', title: 'Sistem Organ Gerak Manusia',
+                    materials: [
+                        { id: 'ipas-1-1', title: 'Rangka dan Fungsinya', type: 'Text',
+                            content: `<p class="text-lg">Rangka manusia berfungsi utama untuk memberi bentuk, menopang tubuh, dan melindungi organ vital. Bayangkan jika kamu tidak punya rangka! Kamu pasti seperti jeli. Rangka terbagi menjadi tiga bagian: rangka kepala, rangka badan, dan rangka anggota gerak.</p><img src="https://placehold.co/600x300/10B981/ffffff?text=Ilustrasi+Sistem+Rangka" alt="Ilustrasi Sistem Rangka" onerror="this.onerror=null;this.src='https://placehold.co/600x300/10B981/ffffff?text=Ilustrasi+Sistem+Rangka';"><ul><li><strong>Tulang Keras:</strong> Terdapat di tulang kaki dan tangan.</li><li><strong>Tulang Rawan:</strong> Terdapat di hidung dan telinga, sifatnya lentur.</li></ul><p class="mt-4">Jangan lupa minum susu agar tulangmu kuat!</p>`},
+                        { id: 'ipas-1-2', title: 'Otot dan Cara Kerjanya', type: 'Video',
+                            content: `<p class="text-lg">Otot adalah alat gerak aktif, sedangkan tulang adalah alat gerak pasif. Otot bekerja dengan cara berkontraksi (memendek) dan berelaksasi (memanjang).</p><div class="w-full h-64 bg-gray-200 flex items-center justify-center rounded-lg my-4 text-gray-600 font-bold">[Simulasi Pemutar Video: Cara Kerja Otot - Sumber YouTube/Eksternal]</div><p>Ingat! Otot dan tulang bekerja sama agar kamu bisa berlari dan bermain.</p>`}
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'mtk',
+            title: 'Matematika (MTK)',
+            icon: '➕',
+            color: 'bg-red-500',
+            chapters: [
+                { id: 'mtk-1', title: 'Operasi Hitung Pecahan',
+                    materials: [
+                        { id: 'mtk-1-1', title: 'Penjumlahan Pecahan Beda Penyebut', type: 'Interaktif',
+                            content: `<p class="text-lg">Untuk menjumlahkan pecahan yang penyebutnya berbeda, kita harus menyamakan penyebutnya terlebih dahulu menggunakan KPK (Kelipatan Persekutuan Terkecil).</p><div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 my-4 rounded-lg"><p class="font-bold text-yellow-700">Contoh Soal:</p><p class="text-xl mt-2">$$\\frac{1}{2} + \\frac{1}{3} = \\dots$$</p><p class="mt-2">KPK dari 2 dan 3 adalah 6. Jadi, ubah penyebutnya menjadi 6. Hasilnya adalah <span class="text-primary font-extrabold">5/6</span>.</p></div><p class="mt-4">Ayo latihan! Coba kerjakan soal di buku latihanmu.</p>`}
+                    ]
+                }
+            ]
+        },
+        { id: 'indo', title: 'Bahasa Indonesia', icon: '📝', color: 'bg-blue-500', chapters: [{ id: 'indo-1', title: 'Ide Pokok Paragraf', materials: [{ id: 'indo-1-1', title: 'Menemukan Kalimat Utama', type: 'Text', content: '<p class="text-lg">Ide pokok atau gagasan utama adalah inti dari sebuah paragraf. Ide pokok biasanya terdapat pada kalimat utama. Kalimat utama bisa berada di awal, di akhir, atau di awal dan akhir paragraf (campuran).</p>' }]}]},
+        { id: 'pancasila', title: 'Pancasila', icon: '⭐', color: 'bg-yellow-600', chapters: [{ id: 'pancasila-1', title: 'Makna Simbol Sila Pancasila', materials: [{ id: 'pancasila-1-1', title: 'Sila ke-1: Ketuhanan Yang Maha Esa', type: 'Text & Gambar', content: `<p>Sila pertama Pancasila dilambangkan dengan <span class="text-yellow-700 font-bold">Bintang Emas</span>. Simbol ini mengandung makna cahaya rohani bagi setiap manusia. Nilai yang terkandung adalah percaya dan takwa kepada Tuhan sesuai agama masing-masing.</p>` }]}, { id: 'pancasila-2', title: 'Penerapan Nilai Pancasila', materials: [{ id: 'pancasila-2-1', title: 'Contoh Sikap Sila ke-2', type: 'Cerita', content: `<p>Sila kedua dilambangkan dengan <span class="text-red-600 font-bold">Rantai</span>. Contoh penerapannya adalah sikap saling tolong-menolong dan tidak membeda-bedakan teman, karena kita semua adalah saudara sebangsa.</p>` } ]}], },
+        { id: 'pjok', title: 'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)', icon: '⚽', color: 'bg-blue-600', chapters: [{ id: 'pjok-1', title: 'Gerak Dasar Lokomotor', materials: [{ id: 'pjok-1-1', title: 'Lari, Jalan, dan Kombinasinya', type: 'Video', content: `<p>Gerak lokomotor adalah gerakan berpindah tempat. Contohnya adalah lari dan jalan. Pastikan postur tubuhmu tegak saat berlari agar tidak cepat lelah.</p><div class="w-full h-64 bg-gray-200 flex items-center justify-center rounded-lg my-4 text-gray-600 font-bold">[Simulasi Video: Teknik Lari yang Benar]</div>` }]}]},
+        { id: 'sbdp', title: 'Seni Budaya dan Prakarya (SBdP)', icon: '🎨', color: 'bg-purple-500', chapters: [{ id: 'sbdp-1', title: 'Seni Rupa: Gambar Ilustrasi', materials: [{ id: 'sbdp-1-1', title: 'Menggambar Ilustrasi Cerita', type: 'Aktivitas', content: `<p>Gambar ilustrasi adalah gambar yang memperjelas ide cerita atau narasi. Alat yang kamu butuhkan adalah pensil, penghapus, dan pensil warna. Ayo, coba buat ilustrasi dari cerita "Si Kancil dan Buaya"!</p><img src="https://placehold.co/600x300/6D28D9/ffffff?text=Area+Menggambar+Illustrasi" alt="Area Menggambar Ilustrasi" onerror="this.onerror=null;this.src='https://placehold.co/600x300/6D28D9/ffffff?text=Area+Menggambar+Illustrasi';">` }]}]}
+    ];
+
+    // Elemen DOM
+    const contentDiv = document.getElementById('page-content');
+    const titleHeader = document.getElementById('page-title');
+    const mainNav = document.getElementById('main-nav');
+    const userInfoSpan = document.getElementById('current-user-info');
+
+    // Fungsi utilitas untuk ikon SVG
+    const getIconSvg = (id, classes = "w-6 h-6 mr-2") => {
+        return `<svg class="${classes} inline-block"><use xlink:href="#${id}"></use></svg>`;
+    };
+
+    // --- FIREBASE INITIALIZATION & AUTH ---
+
+    // Fungsi utama untuk menginisialisasi Firebase dan Autentikasi
+    async function setupAuth() {
+        if (Object.keys(firebaseConfig).length === 0) {
+             console.error("Firebase configuration is missing.");
+             return;
+        }
+
+        app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+        setLogLevel('Debug'); 
+        
+        try {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+                console.log("Signed in with custom token.");
+            } else {
+                await signInAnonymously(auth);
+                console.log("Signed in anonymously.");
+            }
+        } catch (error) {
+            console.error("Authentication failed, attempting anonymous fallback:", error);
+            await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                userId = user.uid;
+                userName = `Siswa ${userId.substring(0, 6)}`;
+                // Cek jika UID adalah ID admin/guru tertentu (SIMULASI ROLE)
+                if (userId === 'sample-admin-uid') { // Ganti dengan UID Admin nyata jika ada
+                    userName = 'Guru/Admin';
+                }
+            } else {
+                // Fallback, harusnya tidak terjadi jika anonim berhasil
+                userId = crypto.randomUUID();
+                userName = 'Pengguna Anonim';
+            }
+            
+            isAuthReady = true;
+            userInfoSpan.textContent = `${userName} (${userId.substring(0, 6)}...)`;
+            
+            // Start the application after auth is ready
+            renderNavigation();
+            navigateTo('subjects');
+        });
+    }
+
+
+    // --- MANAJEMEN TAMPILAN/ROUTING ---
+
+    /**
+     * Memuat dan merender navigasi utama (header).
+     */
+    function renderNavigation() {
+        mainNav.innerHTML = `
+            <button onclick="navigateTo('subjects')" class="nav-link text-white hover:text-secondary p-2 rounded-lg transition duration-150 ease-in-out flex items-center">
+                ${getIconSvg('icon-book', 'w-5 h-5 mr-1')} Pelajaran
+            </button>
+            <button onclick="navigateTo('question_bank')" class="nav-link text-white hover:text-secondary p-2 rounded-lg transition duration-150 ease-in-out flex items-center">
+                ${getIconSvg('icon-question', 'w-5 h-5 mr-1')} Bank Soal
+            </button>
+            <button onclick="navigateTo('chat')" class="nav-link text-white hover:text-secondary p-2 rounded-lg transition duration-150 ease-in-out flex items-center">
+                ${getIconSvg('icon-chat', 'w-5 h-5 mr-1')} Chat
+            </button>
+            <button onclick="navigateTo('about')" class="nav-link text-white hover:text-secondary p-2 rounded-lg transition duration-150 ease-in-out flex items-center">
+                ${getIconSvg('icon-info', 'w-5 h-5 mr-1')} Tentang
+            </button>
+            <button onclick="navigateTo('admin')" class="nav-link text-white hover:text-secondary p-2 rounded-lg transition duration-150 ease-in-out flex items-center">
+                ${getIconSvg('icon-cog', 'w-5 h-5 mr-1')} Admin
+            </button>
+        `;
+    }
+
+    /**
+     * Menavigasi antar tampilan utama.
+     * @param {string} view - 'subjects', 'chapters', 'material', 'chat', 'about', 'admin', 'question_bank'
+     * @param {string} [id=null] - ID subjek/materi jika diperlukan.
+     */
+    function navigateTo(view, id = null) {
+        // Simpan tampilan saat ini sebelum diubah
+        let previousView = currentView;
+        
+        // Atur tampilan baru
+        currentView = view;
+        selectedSubject = null;
+        selectedChapter = null;
+        selectedMaterial = null;
+
+        // Tutup semua modal saat navigasi
+        closeCustomModal('add-chapter-modal');
+        closeCustomModal('add-material-modal');
+        closeCustomModal('add-question-modal'); // New modal closure
+
+        switch (view) {
+            case 'subjects':
+                renderSubjectList();
+                break;
+            case 'chapters':
+                selectedSubject = courseData.find(s => s.id === id);
+                if (selectedSubject) renderChapterList();
+                break;
+            case 'material':
+                const parts = id.split('-');
+                const subjectId = parts[0];
+                const chapterIndex = parseInt(parts[1]) - 1; 
+                const materialIndex = parseInt(parts[2]) - 1;
+
+                selectedSubject = courseData.find(s => s.id === subjectId);
+                if (selectedSubject) {
+                    selectedChapter = selectedSubject.chapters[chapterIndex];
+                    if (selectedChapter) {
+                        selectedMaterial = selectedChapter.materials[materialIndex];
+                        if (selectedMaterial) renderMaterialDetail();
+                    }
+                }
+                break;
+            case 'chat':
+                renderChatView();
+                break;
+            case 'about':
+                renderStaticPage('Tentang Aplikasi', getAboutContent());
+                break;
+            case 'admin':
+                renderStaticPage('Pengaturan Admin', getAdminContent());
+                break;
+            case 'question_bank':
+                // Only reset filter if coming from a non-bank view
+                if (previousView !== 'question_bank') { // Periksa apakah tampilan sebelumnya bukan Bank Soal
+                     currentFilterSubject = 'all'; 
+                }
+                renderQuestionBankView();
+                break;
+            default:
+                renderSubjectList();
+        }
+        window.scrollTo(0, 0); // Gulir ke atas setiap navigasi
+    }
+
+    // --- Tampilan Daftar Mata Pelajaran ---
+
+    function renderSubjectList() {
+        titleHeader.innerHTML = 'Daftar Mata Pelajaran Kelas 5';
+        let html = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">'; 
+
+        courseData.forEach(subject => {
+            html += `
+                <div class="subject-card ${subject.color} text-white p-6 rounded-xl cursor-pointer shadow-lg flex flex-col justify-between" onclick="navigateTo('chapters', '${subject.id}')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-4xl mr-4">${subject.icon}</span>
+                        <h3 class="text-2xl font-bold">${subject.title}</h3>
+                    </div>
+                    <p class="text-sm opacity-90">${subject.chapters.length} Bab Siap Dipelajari!</p>
+                    <button class="mt-4 w-full bg-white text-gray-800 font-semibold py-2 rounded-lg hover:bg-secondary hover:text-white transition duration-200">
+                        Mulai Belajar
+                    </button>
+                </div>
+            `;
+        });
+
+        html += '</div>';
+        contentDiv.innerHTML = html;
+    }
+
+    // --- Tampilan Daftar Bab (Unchanged) ---
+
+    function renderChapterList() {
+        if (!selectedSubject) return navigateTo('subjects');
+
+        titleHeader.innerHTML = `
+            <button onclick="navigateTo('subjects')" class="text-primary hover:text-secondary mr-3 transition duration-150">${getIconSvg('icon-arrow-left', 'w-8 h-8')}</button>
+            Bab Mata Pelajaran: <span class="text-secondary">${selectedSubject.title}</span>
+        `;
+        let html = '<div class="bg-white rounded-xl shadow-lg divide-y divide-gray-100">';
+
+        selectedSubject.chapters.forEach((chapter, index) => {
+            const chapterId = `${selectedSubject.id}-${index + 1}`;
+            
+            html += `
+                <div class="chapter-item p-5 flex justify-between items-center" onclick="showChapterDetails('${selectedSubject.id}', ${index})">
+                    <div class="flex items-center">
+                        <span class="text-xl font-bold text-primary mr-4">${index + 1}.</span>
+                        <h4 class="text-xl font-semibold text-gray-800">${chapter.title}</h4>
+                    </div>
+                    <span class="text-sm text-gray-500">${chapter.materials.length} Materi</span>
+                </div>
+                <div id="chapter-details-${chapterId}" class="hidden p-4 bg-gray-50 border-t border-gray-200">
+                    <!-- Detail materi akan dimuat di sini -->
+                </div>
+            `;
+        });
+
+        html += '</div>';
+        
+        // --- TOMBOL TAMBAH BAB BARU & TAMBAH MATERI BARU ---
+        html += `
+            <div class="mt-6 text-center flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button onclick="showAddChapterModal('${selectedSubject.id}')" class="bg-primary text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:bg-indigo-600 transition duration-200 flex items-center justify-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Tambah BAB Baru (Simulasi Admin)
+                </button>
+                <button onclick="showAddMaterialModal('${selectedSubject.id}')" class="bg-accent text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:bg-green-600 transition duration-200 flex items-center justify-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Tambah Materi Baru (Simulasi Admin)
+                </button>
+            </div>
+        `;
+
+        contentDiv.innerHTML = html;
+    }
+
+    /**
+     * Menampilkan detail materi di bawah bab yang diklik. (Unchanged)
+     */
+    function showChapterDetails(subjectId, chapterIndex) {
+        const subject = courseData.find(s => s.id === subjectId);
+        if (!subject || !subject.chapters[chapterIndex]) return;
+
+        const chapter = subject.chapters[chapterIndex];
+        const chapterId = `${subjectId}-${chapterIndex + 1}`;
+        const detailDiv = document.getElementById(`chapter-details-${chapterId}`);
+        
+        if (!detailDiv) return;
+
+        const isVisible = !detailDiv.classList.contains('hidden');
+
+        document.querySelectorAll(`[id^="chapter-details-${subjectId}-"]`).forEach(div => {
+            if (div.id !== detailDiv.id) {
+                div.classList.add('hidden');
+            }
+        });
+
+        if (isVisible) {
+            detailDiv.classList.add('hidden');
+            return;
+        }
+
+        let materialHtml = '<ul class="list-disc ml-6 space-y-2">';
+        if (chapter.materials.length === 0) {
+             materialHtml = '<p class="text-gray-500 italic">Belum ada materi dalam bab ini. Tambahkan materi baru!</p>';
+        } else {
+            chapter.materials.forEach((material, matIndex) => {
+                const materialId = `${subjectId}-${chapterIndex + 1}-${matIndex + 1}`;
+                materialHtml += `
+                    <li class="text-gray-700">
+                        <span class="font-medium mr-2 text-accent">[${material.type}]</span>
+                        <a href="#" onclick="event.preventDefault(); navigateTo('material', '${materialId}')" class="text-primary hover:underline font-medium">
+                            ${material.title}
+                        </a>
+                    </li>
+                `;
+            });
+            materialHtml += '</ul>';
+        }
+
+        detailDiv.innerHTML = materialHtml;
+        detailDiv.classList.remove('hidden');
+    }
+
+    // --- Tampilan Detail Materi (Unchanged) ---
+
+    function renderMaterialDetail() {
+        if (!selectedMaterial || !selectedChapter || !selectedSubject) return navigateTo('subjects');
+
+        titleHeader.innerHTML = `
+            <button onclick="navigateTo('chapters', '${selectedSubject.id}')" class="text-primary hover:text-secondary mr-3 transition duration-150">${getIconSvg('icon-arrow-left', 'w-8 h-8')}</button>
+            ${selectedChapter.title}: <span class="text-secondary">${selectedMaterial.title}</span>
+        `;
+
+        const html = `
+            <div class="bg-card-bg rounded-xl shadow-lg p-6 sm:p-8">
+                <div class="flex items-center mb-4 pb-4 border-b border-gray-200">
+                    <span class="text-3xl mr-4">${selectedSubject.icon}</span>
+                    <h2 class="text-2xl font-bold text-gray-800">${selectedMaterial.title}</h2>
+                    <span class="ml-auto text-sm font-semibold px-3 py-1 rounded-full bg-accent text-white">${selectedMaterial.type}</span>
+                </div>
+
+                <div class="material-content text-gray-700 leading-relaxed space-y-4">
+                    ${selectedMaterial.content}
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <p class="text-lg font-semibold text-primary">Ayo Coba!</p>
+                    <button class="mt-2 bg-secondary text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-orange-600 transition duration-200" onclick="alertCustom('Fitur Kuis sedang dalam pengembangan!')">
+                        Kerjakan Kuis Pendek
+                    </button>
+                    <button class="mt-2 ml-3 bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow-md hover:bg-gray-400 transition duration-200" onclick="alertCustom('Fitur Catatan sedang dalam pengembangan!')">
+                        Buat Catatan
+                    </button>
+                </div>
+            </div>
+        `;
+        contentDiv.innerHTML = html;
+    }
+
+    // --- TAMPILAN BANK SOAL & FIREBASE LOGIC (UPDATED MODAL SCROLLING) ---
+
+    function renderQuestionBankView() {
+        if (!isAuthReady) {
+            titleHeader.innerHTML = 'Bank Soal';
+            contentDiv.innerHTML = '<div class="text-center p-8 bg-white rounded-xl shadow-lg"><p class="text-xl text-primary">Memuat layanan Bank Soal. Mohon tunggu...</p></div>';
+            return;
+        }
+
+        titleHeader.innerHTML = 'Bank Soal Kelas 5';
+        
+        const subjectOptions = [{ id: 'all', title: 'Semua Mata Pelajaran' }]
+            .concat(courseData)
+            .map(sub => `<option value="${sub.id}" ${sub.id === currentFilterSubject ? 'selected' : ''}>${sub.title}</option>`)
+            .join('');
+
+        const bankHtml = `
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-center bg-card-bg p-4 rounded-xl shadow-md">
+                    <div class="flex items-center space-x-3 mb-4 sm:mb-0 w-full sm:w-auto">
+                        <label for="subject-filter" class="font-semibold text-gray-700 whitespace-nowrap">Filter Mata Pelajaran:</label>
+                        <select id="subject-filter" onchange="filterQuestions(this.value)" class="p-2 border border-gray-300 rounded-lg focus:ring-bank-color focus:border-bank-color w-full">
+                            ${subjectOptions}
+                        </select>
+                    </div>
+                    <button onclick="showAddQuestionModal()" class="bg-bank-color text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:bg-red-600 transition duration-200 flex items-center justify-center w-full sm:w-auto">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Tambah Soal Baru
+                    </button>
+                </div>
+
+                <div id="questions-list" class="bg-card-bg rounded-xl shadow-lg p-6 divide-y divide-gray-100">
+                    <div class="text-center text-gray-500 py-8">Memuat soal-soal...</div>
+                </div>
+            </div>
+        `;
+        contentDiv.innerHTML = bankHtml;
+
+        // Start listening to questions
+        listenForQuestions();
+    }
+
+    /**
+     * Mengatur filter subjek saat dropdown diubah.
+     */
+    function filterQuestions(subjectId) {
+        currentFilterSubject = subjectId;
+        listenForQuestions(); // Panggil ulang listener dengan filter baru
+    }
+
+    /**
+     * Menyiapkan listener real-time untuk Bank Soal dari Firestore.
+     */
+    function listenForQuestions() {
+        if (!db) return;
+        
+        const questionsList = document.getElementById('questions-list');
+        if (!questionsList) return;
+
+        const qRef = collection(db, QUESTION_COLLECTION);
+        // NOTE: Kita akan mengambil semua data dan memfilter/sort di sisi klien untuk menghindari isu indeks.
+
+        // Tampilkan loading state
+        questionsList.innerHTML = '<div class="text-center text-primary py-8"><span class="animate-spin inline-block w-6 h-6 border-4 border-primary border-t-transparent rounded-full mr-2"></span>Memuat soal...</div>';
+
+        onSnapshot(qRef, (snapshot) => {
+            let questions = [];
+            snapshot.forEach(doc => {
+                questions.push({ id: doc.id, ...doc.data() });
+            });
+
+            // Sort by creation time (client-side)
+            questions.sort((a, b) => {
+                const timeA = a.createdAt ? a.createdAt.toDate().getTime() : 0;
+                const timeB = b.createdAt ? b.createdAt.toDate().getTime() : 0;
+                return timeB - timeA; // Terbaru di atas
+            });
+            
+            // Apply Client-Side Filtering
+            let filteredQuestions = questions;
+            if (currentFilterSubject !== 'all') {
+                filteredQuestions = questions.filter(q => q.subjectId === currentFilterSubject);
+            }
+
+            questionsList.innerHTML = ''; // Clear previous questions
+            
+            if (filteredQuestions.length === 0) {
+                const subjectName = currentFilterSubject === 'all' ? 'Semua Mata Pelajaran' : courseData.find(s => s.id === currentFilterSubject)?.title || 'Mata Pelajaran ini';
+                questionsList.innerHTML = `<div class="text-center text-gray-500 italic py-8">Belum ada soal untuk ${subjectName}. Tambahkan yang pertama!</div>`;
+                return;
+            }
+
+            filteredQuestions.forEach((q, index) => {
+                const subject = courseData.find(s => s.id === q.subjectId);
+                const subjectTitle = subject ? subject.title : 'Subjek Tidak Diketahui';
+                const subjectColor = subject ? subject.color : 'bg-gray-500';
+
+                const questionHtml = `
+                    <div class="py-4 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-sm font-semibold px-3 py-1 rounded-full ${subjectColor} text-white">${subjectTitle}</span>
+                            <span class="text-xs text-gray-500">Dibuat oleh: ${q.displayName || 'Anonim'}</span>
+                        </div>
+                        <p class="text-lg font-bold text-gray-800">${index + 1}. ${q.questionText}</p>
+                        <ol class="list-none space-y-1 text-base">
+                            ${q.options.map((option, idx) => {
+                                const isCorrect = idx === q.answerIndex;
+                                const optionClass = isCorrect 
+                                    ? 'font-bold text-accent bg-green-50 p-1 rounded-md border border-accent/50' 
+                                    : 'text-gray-600';
+                                return `
+                                    <li class="${optionClass}">
+                                        ${String.fromCharCode(65 + idx)}. ${option} 
+                                        ${isCorrect ? getIconSvg('icon-question', 'w-4 h-4 ml-1 inline text-accent') : ''}
+                                    </li>
+                                `;
+                            }).join('')}
+                        </ol>
+                    </div>
+                `;
+                questionsList.insertAdjacentHTML('beforeend', questionHtml);
+            });
+            
+        }, (error) => {
+            console.error("Firestore listen failed for Questions:", error);
+            questionsList.innerHTML = `<div class="text-center text-red-500 py-4">Gagal memuat soal: ${error.message}</div>`;
+        });
+    }
+
+    /**
+     * Menampilkan modal untuk menambah soal baru.
+     * FIX: Menambahkan overflow-y-auto dan items-start untuk mengaktifkan scroll pada modal.
+     */
+    function showAddQuestionModal() {
+        if (!isAuthReady) return alertCustom('Autentikasi belum siap. Mohon tunggu sebentar.');
+
+        const modalId = 'add-question-modal';
+        let modal = document.getElementById(modalId);
+
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = modalId;
+            // FIX: Tambahkan items-start, overflow-y-auto, dan padding vertikal (py-8)
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-start justify-center z-50 overflow-y-auto pt-8 pb-8 hidden'; 
+            
+            // Tambahkan event listener untuk menutup modal saat mengklik backdrop
+            modal.addEventListener('click', (e) => {
+                if (e.target.id === modalId) {
+                    closeCustomModal(modalId);
+                }
+            });
+
+            document.body.appendChild(modal);
+        }
+
+        const subjectOptions = courseData.map(sub => 
+            `<option value="${sub.id}">${sub.title}</option>`
+        ).join('');
+
+        modal.innerHTML = `
+            <!-- FIX: Tambahkan my-auto untuk membantu centering saat konten pendek, tetapi tidak menghalangi scroll saat konten panjang -->
+            <div class="bg-white p-6 rounded-xl shadow-2xl max-w-xl mx-4 w-full transform transition-all duration-300 scale-95 my-auto" id="add-question-box">
+                <h4 class="text-2xl font-bold text-bank-color mb-4">Tambah Soal Pilihan Ganda Baru</h4>
+                <form id="add-question-form" onsubmit="event.preventDefault(); handleAddQuestion()">
+                    
+                    <div class="mb-4">
+                        <label for="question-subject" class="block text-gray-700 font-medium mb-1">Mata Pelajaran</label>
+                        <select id="question-subject" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-bank-color focus:border-bank-color" required>
+                            <option value="" disabled selected>Pilih Mata Pelajaran...</option>
+                            ${subjectOptions}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="question-text" class="block text-gray-700 font-medium mb-1">Teks Soal</label>
+                        <textarea id="question-text" rows="3" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-bank-color focus:border-bank-color" required placeholder="Tuliskan teks soal di sini..."></textarea>
+                    </div>
+
+                    <div class="space-y-3 mb-6">
+                        <p class="font-bold text-gray-700">Pilihan Jawaban (A-D)</p>
+                        ${['A', 'B', 'C', 'D'].map((letter, index) => `
+                            <div>
+                                <label for="option-${index}" class="block text-sm text-gray-500">Pilihan ${letter}</label>
+                                <input type="text" id="option-${index}" class="option-input w-full border border-gray-300 p-2 rounded-lg focus:ring-bank-color focus:border-bank-color" required placeholder="Jawaban untuk Pilihan ${letter}">
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="mb-6 p-3 bg-red-50 border border-red-200 rounded-lg">
+                        <label for="answer-index" class="block text-gray-700 font-bold mb-1">Jawaban yang Benar</label>
+                        <select id="answer-index" class="w-full border border-red-400 p-3 rounded-lg focus:ring-red-600 focus:border-red-600 bg-white" required>
+                            <option value="0">A</option>
+                            <option value="1">B</option>
+                            <option value="2">C</option>
+                            <option value="3">D</option>
+                        </select>
+                        <p class="text-sm text-red-600 mt-1">Pastikan Anda memilih pilihan yang sesuai dengan jawaban yang benar!</p>
+                    </div>
+
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeCustomModal('${modalId}')" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-400 transition duration-200">
+                            Batal
+                        </button>
+                        <button type="submit" class="bg-bank-color text-white font-bold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-200">
+                            Simpan Soal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+        const questionBox = modal.querySelector('#add-question-box');
+        questionBox.classList.remove('scale-95');
+        questionBox.classList.add('scale-100');
+    }
+
+    /**
+     * Menangani pengiriman form untuk menambah soal ke Firestore.
+     */
+    async function handleAddQuestion() {
+        const subjectId = document.getElementById('question-subject').value;
+        const questionText = document.getElementById('question-text').value.trim();
+        const answerIndex = parseInt(document.getElementById('answer-index').value);
+        
+        const options = [];
+        for (let i = 0; i < 4; i++) {
+            const optionValue = document.getElementById(`option-${i}`).value.trim();
+            if (!optionValue) {
+                return alertCustom(`Pilihan jawaban ${String.fromCharCode(65 + i)} tidak boleh kosong.`);
+            }
+            options.push(optionValue);
+        }
+
+        if (!subjectId || !questionText || options.length !== 4) {
+            return alertCustom('Semua kolom harus diisi dengan benar.');
+        }
+
+        const submitButton = document.querySelector('#add-question-form button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = 'Menyimpan...';
+
+        try {
+            await addDoc(collection(db, QUESTION_COLLECTION), {
+                subjectId: subjectId,
+                questionText: questionText,
+                options: options,
+                answerIndex: answerIndex,
+                displayName: userName,
+                userId: userId,
+                createdAt: serverTimestamp()
+            });
+
+            closeCustomModal('add-question-modal');
+            alertCustom(`Soal baru untuk mata pelajaran "${courseData.find(s => s.id === subjectId).title}" berhasil ditambahkan!`);
+            
+        } catch (e) {
+            console.error("Error adding question: ", e);
+            alertCustom("Gagal menyimpan soal. Cek koneksi Anda.");
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Simpan Soal';
+        }
+    }
+
+
+    // --- TAMPILAN CHAT & FIREBASE CHAT LOGIC (Unchanged) ---
+
+    function renderChatView() {
+        if (!isAuthReady) {
+            titleHeader.innerHTML = 'Chat & Bantuan Langsung';
+            contentDiv.innerHTML = '<div class="text-center p-8 bg-white rounded-xl shadow-lg"><p class="text-xl text-primary">Memuat layanan Chat. Mohon tunggu...</p></div>';
+            return;
+        }
+
+        titleHeader.innerHTML = 'Chat & Bantuan Langsung';
+        
+        const chatHtml = `
+            <div class="chat-container bg-card-bg shadow-xl">
+                <div class="p-4 bg-primary text-white font-bold text-center rounded-t-xl">
+                    Obrolan Umum (Tanyakan kepada Guru/Admin) - ID Anda: ${userName}
+                </div>
+                <div id="messages-list" class="flex-grow p-4 space-y-3 overflow-y-auto">
+                    <!-- Pesan akan dimuat di sini -->
+                    <div class="text-center text-gray-500 py-4">Memuat pesan...</div>
+                </div>
+                <div class="p-4 border-t border-gray-200 bg-gray-50 rounded-b-xl">
+                    <form id="chat-form" onsubmit="event.preventDefault(); sendMessage()">
+                        <div class="flex space-x-3">
+                            <input type="text" id="message-input" class="flex-grow border border-gray-300 p-3 rounded-full focus:ring-primary focus:border-primary" placeholder="Ketik pesan Anda di sini...">
+                            <button type="submit" id="send-button" class="bg-accent text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition duration-200 disabled:opacity-50" disabled>
+                                ${getIconSvg('icon-send', 'w-6 h-6')}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        `;
+        contentDiv.innerHTML = chatHtml;
+
+        // Start listening to messages immediately after rendering the UI
+        listenForMessages();
+
+        // Enable button after UI is ready
+        document.getElementById('message-input').addEventListener('input', (e) => {
+            document.getElementById('send-button').disabled = e.target.value.trim() === '';
+        });
+        document.getElementById('send-button').disabled = true; // Initially disabled
+    }
+
+    /**
+     * Mengirim pesan baru ke Firestore.
+     */
+    async function sendMessage() {
+        const input = document.getElementById('message-input');
+        const text = input.value.trim();
+        if (!text || !db || !userId) return;
+
+        const button = document.getElementById('send-button');
+        button.disabled = true;
+
+        try {
+            await addDoc(collection(db, CHAT_COLLECTION), {
+                userId: userId,
+                displayName: userName,
+                text: text,
+                timestamp: serverTimestamp() // Gunakan timestamp server
+            });
+            input.value = ''; // Clear input field
+            // Button will be disabled by the input listener if empty
+        } catch (e) {
+            console.error("Error adding document: ", e);
+            alertCustom("Gagal mengirim pesan. Cek koneksi Anda.");
+            button.disabled = false;
+        }
+    }
+
+    /**
+     * Menyiapkan listener real-time untuk pesan dari Firestore.
+     */
+    function listenForMessages() {
+        if (!db) return;
+        
+        const messagesList = document.getElementById('messages-list');
+        if (!messagesList) return;
+
+        const q = query(collection(db, CHAT_COLLECTION)); 
+        
+        onSnapshot(q, (snapshot) => {
+            let messages = [];
+            snapshot.forEach(doc => {
+                messages.push({ id: doc.id, ...doc.data() });
+            });
+
+            // Sort by timestamp in memory (client-side sorting)
+            messages.sort((a, b) => {
+                const timeA = a.timestamp ? a.timestamp.toDate().getTime() : 0;
+                const timeB = b.timestamp ? b.timestamp.toDate().getTime() : 0;
+                return timeA - timeB;
+            });
+            
+            messagesList.innerHTML = ''; // Clear previous messages
+            
+            if (messages.length === 0) {
+                messagesList.innerHTML = '<div class="text-center text-gray-500 italic py-4">Belum ada pesan. Mulai obrolan sekarang!</div>';
+                return;
+            }
+
+            messages.forEach(msg => {
+                const isSelf = msg.userId === userId;
+                const alignment = isSelf ? 'justify-end' : 'justify-start';
+                const bubbleClass = isSelf ? 'self-message' : 'other-message';
+                
+                // Format timestamp
+                const date = msg.timestamp ? msg.timestamp.toDate() : new Date();
+                const timeString = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+                const messageHtml = `
+                    <div class="flex ${alignment}">
+                        <div class="message-bubble ${bubbleClass} flex flex-col">
+                            <span class="font-bold ${isSelf ? 'text-indigo-200' : 'text-primary'} text-xs mb-1">${isSelf ? 'Anda' : msg.displayName}</span>
+                            <p class="text-sm">${msg.text}</p>
+                            <span class="text-right ${isSelf ? 'text-indigo-300' : 'text-gray-500'} text-xs mt-1">${timeString}</span>
+                        </div>
+                    </div>
+                `;
+                messagesList.insertAdjacentHTML('beforeend', messageHtml);
+            });
+            
+            // Auto-scroll to the bottom on new message
+            messagesList.scrollTop = messagesList.scrollHeight;
+
+        }, (error) => {
+            console.error("Firestore listen failed:", error);
+            messagesList.innerHTML = `<div class="text-center text-red-500 py-4">Gagal memuat pesan: ${error.message}</div>`;
+        });
+    }
+
+    // --- FUNGSI ADMIN SIMULASI (Unchanged) ---
+
+    function showAddChapterModal(subjectId) {
+        const subject = courseData.find(s => s.id === subjectId);
+        if (!subject) return alertCustom('Mata pelajaran tidak ditemukan.');
+
+        const modalId = 'add-chapter-modal';
+        let modal = document.getElementById(modalId);
+
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = modalId;
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden';
+            document.body.appendChild(modal);
+        }
+
+        modal.innerHTML = `
+            <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm mx-4 w-full transform transition-all duration-300 scale-95" id="add-chapter-box">
+                <h4 class="text-2xl font-bold text-primary mb-4">Tambah Bab Baru - ${subject.title}</h4>
+                <form id="add-chapter-form" onsubmit="event.preventDefault(); handleAddChapter('${subjectId}')">
+                    
+                    <div class="mb-6">
+                        <label for="chapter-title" class="block text-gray-700 font-medium mb-1">Judul Bab Baru</label>
+                        <input type="text" id="chapter-title" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-primary focus:border-primary" required placeholder="Contoh: Operasi Hitung Campuran">
+                    </div>
+
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeCustomModal('${modalId}')" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-400 transition duration-200">
+                            Batal
+                        </button>
+                        <button type="submit" class="bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-600 transition duration-200">
+                            Simpan Bab
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+        const chapterBox = modal.querySelector('#add-chapter-box');
+        chapterBox.classList.remove('scale-95');
+        chapterBox.classList.add('scale-100');
+    }
+
+    function handleAddChapter(subjectId) {
+        const title = document.getElementById('chapter-title').value;
+
+        const subject = courseData.find(s => s.id === subjectId);
+        if (!subject) {
+            closeCustomModal('add-chapter-modal');
+            return alertCustom('Kesalahan dalam menyimpan Bab: Subjek tidak valid.');
+        }
+
+        const newChapterIndex = subject.chapters.length + 1;
+        const newChapterId = `${subjectId}-${newChapterIndex}`;
+
+        const newChapter = {
+            id: newChapterId,
+            title: title,
+            materials: [] 
+        };
+
+        subject.chapters.push(newChapter);
+
+        closeCustomModal('add-chapter-modal');
+        alertCustom(`Bab "${title}" berhasil ditambahkan ke mata pelajaran "${subject.title}"!`);
+
+        navigateTo('chapters', subjectId);
+    }
+    
+
+    function showAddMaterialModal(subjectId) {
+        const subject = courseData.find(s => s.id === subjectId);
+        if (!subject) return alertCustom('Mata pelajaran tidak ditemukan.');
+
+        if (subject.chapters.length === 0) {
+            return alertCustom('Tidak bisa menambahkan materi. Bab mata pelajaran ini masih kosong. Silakan tambahkan Bab baru terlebih dahulu!');
+        }
+
+        const modalId = 'add-material-modal';
+        let modal = document.getElementById(modalId);
+
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = modalId;
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden';
+            document.body.appendChild(modal);
+        }
+
+        const chapterOptions = subject.chapters.map((chapter, index) => 
+            `<option value="${index}">${index + 1}. ${chapter.title}</option>`
+        ).join('');
+
+        modal.innerHTML = `
+            <div class="bg-white p-6 rounded-xl shadow-2xl max-w-lg mx-4 w-full transform transition-all duration-300 scale-95" id="add-box">
+                <h4 class="text-2xl font-bold text-accent mb-4">Tambah Materi Baru - ${subject.title}</h4>
+                <form id="add-material-form" onsubmit="event.preventDefault(); handleAddMaterial('${subjectId}')">
+                    
+                    <div class="mb-4">
+                        <label for="material-title" class="block text-gray-700 font-medium mb-1">Judul Materi</label>
+                        <input type="text" id="material-title" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-accent focus:border-accent" required placeholder="Contoh: Energi Kinetik">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="material-chapter" class="block text-gray-700 font-medium mb-1">Pilih Bab</label>
+                        <select id="material-chapter" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-accent focus:border-accent">
+                            ${chapterOptions}
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="material-type" class="block text-gray-700 font-medium mb-1">Tipe Materi</label>
+                        <select id="material-type" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-accent focus:border-accent">
+                            <option value="Text">Teks</option>
+                            <option value="Video">Video</option>
+                            <option value="Teks & Gambar">Teks & Gambar</option>
+                            <option value="Interaktif">Interaktif</option>
+                            <option value="Cerita">Cerita</option>
+                            <option value="Aktivitas">Aktivitas</option>
+                        </select>
+                    </div>
+
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeCustomModal('add-material-modal')" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-400 transition duration-200">
+                            Batal
+                        </button>
+                        <button type="submit" class="bg-accent text-white font-bold py-2 px-4 rounded-lg hover:bg-green-600 transition duration-200">
+                            Simpan Materi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+        const addBox = modal.querySelector('#add-box');
+        addBox.classList.remove('scale-95');
+        addBox.classList.add('scale-100');
+    }
+
+    function handleAddMaterial(subjectId) {
+        const title = document.getElementById('material-title').value;
+        const chapterIndex = parseInt(document.getElementById('material-chapter').value);
+        const type = document.getElementById('material-type').value;
+
+        const subject = courseData.find(s => s.id === subjectId);
+        if (!subject || chapterIndex < 0 || chapterIndex >= subject.chapters.length) {
+            closeCustomModal('add-material-modal');
+            return alertCustom('Kesalahan dalam menyimpan materi: Subjek atau Bab tidak valid.');
+        }
+
+        const chapter = subject.chapters[chapterIndex];
+        const newMaterialId = `${subjectId}-${chapterIndex + 1}-${chapter.materials.length + 1}`;
+
+        const newMaterial = {
+            id: newMaterialId,
+            title: title,
+            type: type,
+            content: `<p class="text-xl font-bold text-accent">Materi Baru Ditambahkan: ${title}</p><p>Ini adalah konten simulasi untuk materi tipe ${type}. Kamu bisa mengeditnya nanti di panel Admin.</p>`
+        };
+
+        chapter.materials.push(newMaterial);
+
+        closeCustomModal('add-material-modal');
+        alertCustom(`Materi "${title}" berhasil ditambahkan ke bab "${chapter.title}"!`);
+
+        navigateTo('chapters', subjectId);
+    }
+
+    // --- FUNGSI TAMPILAN STATIS (Unchanged) ---
+
+    function getAboutContent() {
+        return `
+            <div class="bg-card-bg rounded-xl shadow-lg p-6 sm:p-8 space-y-6 text-gray-700">
+                <h3 class="text-3xl font-bold text-primary border-b pb-2">Apa Itu Ruang Belajar Kelas 5?</h3>
+                <p class="text-lg leading-relaxed">
+                    Ruang Belajar Kelas 5 adalah platform pembelajaran digital interaktif yang dirancang khusus untuk siswa Sekolah Dasar kelas 5. Kami berkomitmen untuk menyajikan materi pelajaran yang mudah dipahami, menarik, dan sesuai dengan kurikulum.
+                </p>
+
+                <div class="p-4 bg-primary/10 rounded-xl border border-primary/20">
+                    <p class="font-bold text-primary">Fitur Utama Aplikasi:</p>
+                    <ul class="list-disc ml-6 text-base mt-2 space-y-1">
+                        <li><strong>Mata Pelajaran Lengkap:</strong> Mencakup IPAS, Matematika, Bahasa Indonesia, Pancasila, PJOK, dan SBdP.</li>
+                        <li><strong>Bank Soal:</strong> Kumpulan soal pilihan ganda yang dapat diakses dan diisi oleh guru/admin, dan dapat digunakan siswa untuk latihan.</li>
+                        <li><strong>Chat & Bantuan Langsung:</strong> Fitur obrolan kolaboratif real-time untuk bertanya atau berdiskusi dengan sesama siswa atau Guru/Admin.</li>
+                    </ul>
+                </div>
+                
+                <div class="pt-4 border-t border-gray-200">
+                    <p class="font-bold text-secondary">Visi Kami:</p>
+                    <p class="mt-2 text-sm">Menciptakan lingkungan belajar yang menyenangkan dan efektif, membantu setiap siswa kelas 5 mencapai potensi akademik terbaik mereka.</p>
+                    <p class="mt-4 text-xs italic text-gray-500">Aplikasi ini dikembangkan menggunakan teknologi web modern dan didukung oleh layanan real-time Firestore.</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function getAdminContent() {
+        return `
+            <div class="bg-card-bg rounded-xl shadow-lg p-6 sm:p-8 space-y-4 text-gray-700">
+                <p class="text-xl font-semibold text-red-600">Area Administrator</p>
+                <p>Halaman ini disimulasikan untuk kebutuhan administrasi (khusus Guru/Admin). Dalam aplikasi nyata, halaman ini akan memerlukan proses login dan otentikasi yang ketat.</p>
+
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <p class="font-bold">Simulasi Tugas Admin:</p>
+                    <ul class="list-disc ml-6 text-sm mt-2">
+                        <li>Mengunggah Bab dan Materi Baru (Melalui halaman Bab).</li>
+                        <li>Mengunggah Soal Baru (Melalui halaman <a href="#" onclick="navigateTo('question_bank')" class="text-bank-color font-bold hover:underline">Bank Soal</a>).</li>
+                        <li>Membalas pesan siswa melalui menu Chat & Bantuan.</li>
+                        <li>Mengelola Akun Siswa (Contoh: Reset Kata Sandi).</li>
+                    </ul>
+                </div>
+
+                <button class="mt-4 bg-primary text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-indigo-600 transition duration-200" onclick="alertCustom('Simulasi: Anda berhasil masuk ke panel editor konten!')">
+                    Simulasi: Masuk ke Editor Konten
+                </button>
+            </div>
+        `;
+    }
+
+    /**
+     * Menampilkan halaman statis.
+     */
+    function renderStaticPage(title, content) {
+        titleHeader.innerHTML = title;
+        contentDiv.innerHTML = content;
+    }
+
+    // --- Manajemen Modal dan Alert Kustom (Unchanged) ---
+
+    function closeCustomModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            const innerBox = modal.querySelector('div[id$="-box"]');
+            if(innerBox) {
+                innerBox.classList.remove('scale-100');
+                innerBox.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 200); // Tunggu sebentar untuk transisi
+            } else {
+                 modal.classList.add('hidden');
+            }
+        }
+    }
+
+    function alertCustom(message) {
+        const modalId = 'custom-alert-modal';
+        let modal = document.getElementById(modalId);
+
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = modalId;
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden';
+            modal.innerHTML = `
+                <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm mx-4 w-full transform transition-all duration-300 scale-95" id="alert-box">
+                    <h4 class="text-xl font-bold text-primary mb-3">Pesan Notifikasi</h4>
+                    <p id="alert-message" class="text-gray-700 mb-4"></p>
+                    <button onclick="closeCustomModal('${modalId}')" class="w-full bg-secondary text-white font-bold py-2 rounded-lg shadow-md hover:bg-orange-600 transition duration-200">
+                        OK, Mengerti
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        document.getElementById('alert-message').textContent = message;
+        modal.classList.remove('hidden');
+        const alertBox = modal.querySelector('#alert-box');
+        alertBox.classList.remove('scale-95');
+        alertBox.classList.add('scale-100');
+    }
+
+    // --- EXPOSE GLOBAL FUNCTIONS FOR INLINE HTML HANDLERS (FIX FOR REFERENCE ERROR) ---
+    // Pastikan semua fungsi yang dipanggil dari HTML (onclick, onsubmit) diekspos di sini
+    window.navigateTo = navigateTo;
+    window.sendMessage = sendMessage;
+    window.showAddChapterModal = showAddChapterModal;
+    window.handleAddChapter = handleAddChapter;
+    window.closeCustomModal = closeCustomModal;
+    window.showAddMaterialModal = showAddMaterialModal;
+    window.handleAddMaterial = handleAddMaterial;
+    window.alertCustom = alertCustom;
+    window.showChapterDetails = showChapterDetails;
+
+    // New Bank Soal Functions
+    window.showAddQuestionModal = showAddQuestionModal;
+    window.handleAddQuestion = handleAddQuestion;
+    window.filterQuestions = filterQuestions;
+
+
+    // Inisialisasi Aplikasi
+    window.onload = function() {
+        setupAuth(); // Mulai proses autentikasi Firebase
+    };
+    
+</script>
+</body>
+</html>
